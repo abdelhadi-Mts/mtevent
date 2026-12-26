@@ -33,7 +33,7 @@ h2{font-family:'Playfair Display',serif;font-size:42px;color:var(--gold);margin-
 .card p,.card li{color:var(--muted);font-size:14px;line-height:1.8;font-weight:300}.card ul{padding-left:18px}
 .price{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold)!important}
 .filters{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.filters button,.pill{padding:10px 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--text);cursor:pointer}
+.filters button{padding:10px 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--text);cursor:pointer}
 .filters button.active{background:var(--gold);color:#111;font-weight:700}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:24px}
 .gallery img,.gallery video{width:100%;height:220px;object-fit:cover;border-radius:14px;background:#222;cursor:pointer}
@@ -88,7 +88,6 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 </header>
 
 <section class="reveal"><div class="promo"><h2>Offre Spéciale</h2><p class="lead">Réservez cette semaine et recevez une touche décorative offerte pour votre buffet.</p><p id="countdown"></p></div></section>
-
 <section class="reveal"><h2>Buffet du Jour</h2><div class="cards" id="daily"></div></section>
 
 <section class="reveal"><h2>À Propos</h2><p class="lead">MT EVENTS crée des buffets élégants et gourmands pour vos fiançailles, anniversaires, cérémonies et événements professionnels.</p>
@@ -125,14 +124,14 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 </div></section>
 
 <section class="reveal"><h2>Quel Pack pour Vous ?</h2><div class="box">
-<label>Combien d'invités ?</label><select id="q1"><option value="1">Moins de 50</option><option value="2">50 à 100</option><option value="3">Plus de 100</option></select>
+<label>Combien d'invités ?</label><select id="q1"><option value="1">1 à 50</option><option value="2">50 à 100</option><option value="3">Plus de 100</option></select>
 <label>Quel style ?</label><select id="q2"><option value="1">Simple et beau</option><option value="2">Élégant</option><option value="3">Très luxueux</option></select>
 <label>Décoration ?</label><select id="q3"><option value="1">Petite touche</option><option value="2">Table décorée</option><option value="3">Décoration complète</option></select>
 <button class="btn" onclick="quiz()">Voir mon pack</button><p id="quizResult" class="lead" style="text-align:center"></p></div></section>
 
 <section class="reveal"><h2>Estimez votre Buffet</h2><div class="box">
 <label>Pack</label><select id="pack"><option value="60">Bronze</option><option value="90">Silver</option><option value="130">Gold</option></select>
-<label>Nombre d'invités</label><input id="guests" type="number" value="50" min="10"><p id="total"></p>
+<label>Nombre d'invités</label><input id="guests" type="number" value="1" min="1"><p id="total"></p>
 <button class="send" onclick="sendEstimate()">Demander ce devis sur WhatsApp</button></div></section>
 
 <section class="reveal"><h2>Composez votre Buffet</h2><p class="lead">Cochez ce que vous aimez, nous recevrons votre choix sur WhatsApp.</p>
@@ -197,7 +196,7 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 <section id="reservation" class="reveal"><h2>Réservation</h2>
 <form id="form"><input id="name" placeholder="Votre nom" required><input id="date" type="date" required>
 <select id="type"><option>Fiançailles</option><option>Proposal</option><option>Cérémonie du Hanna</option><option>Baptême</option><option>Anniversaire</option><option>Pause Café</option><option>Conférence</option><option>Soutenance</option><option>Picnic</option></select>
-<input id="nb" type="number" placeholder="Nombre d'invités"><textarea id="msg" placeholder="Votre message"></textarea>
+<input id="nb" type="number" min="1" placeholder="Nombre d'invités"><textarea id="msg" placeholder="Votre message"></textarea>
 <button class="send" type="submit">Envoyer sur WhatsApp</button></form>
 <div class="contact"><a class="wa" href="https://wa.me/212605127607" target="_blank">WhatsApp</a><a class="ig" href="https://www.instagram.com/mtevent_24" target="_blank">Instagram</a></div></section>
 
@@ -219,7 +218,7 @@ for(let i=1;i<=20;i++){
 }
 document.addEventListener('click',e=>{if(e.target.tagName=='IMG'&&!e.target.closest('.compare')){lightImg.src=e.target.src;lightbox.style.display='flex';}});
 function filterGallery(cat,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#gallery > *').forEach(el=>el.style.display=(cat=='all'||el.dataset.cat==cat)?'block':'none');}
-function calc(){total.textContent='Estimation: '+(pack.value*guests.value)+' MAD';}pack.onchange=calc;guests.oninput=calc;calc();
+function calc(){let n=Math.max(1,+guests.value||1);total.textContent='Estimation: '+(pack.value*n)+' MAD';}pack.onchange=calc;guests.oninput=calc;calc();
 function sendEstimate(){window.open('https://wa.me/212605127607?text='+encodeURIComponent('Bonjour MT EVENTS, devis pack '+pack.options[pack.selectedIndex].text+' pour '+guests.value+' invités. '+total.textContent),'_blank');}
 function sendChoices(){const c=[...document.querySelectorAll('#choices input:checked')].map(x=>x.value).join(', ');window.open('https://wa.me/212605127607?text='+encodeURIComponent('Bonjour MT EVENTS, je choisis: '+c),'_blank');}
 function checkAvail(){avail.textContent=checkDate.value?'Date à confirmer avec nous sur WhatsApp: '+checkDate.value:'Choisissez une date.';}
@@ -242,9 +241,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 e.target.querySelectorAll('.count').forEach(c=>{let target=+c.dataset.count,n=0;let t=setInterval(()=>{n+=Math.ceil(target/40);if(n>=target){n=target;clearInterval(t);}c.textContent='+'+n;},40);});
 }}));
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-// Akher video automatique
 (function(){const v=document.getElementById('heroVideo');let list=[];for(let i=20;i>=1;i--)list.push('test'+i+'.mov','test'+i+'.mp4','test'+i+'.MP4');let k=0;function next(){if(k>=list.length)return;v.src=list[k++];v.load();v.play().catch(()=>{});}v.onerror=next;next();})();
-// Tarjama site kamel
 let ar=false;
 const dict={"Buffets":"بوفيهات","Menu":"القائمة","Packs":"العروض","Galerie":"المعرض","Avis":"الآراء","Réservation":"الحجز",
 "Buffet · Élégance · Saveurs":"بوفيه · أناقة · نكهات","Des buffets magnifiques pour vos plus beaux moments, préparés avec passion et raffinement.":"بوفيهات رائعة لأجمل لحظاتكم، محضرة بشغف وأناقة.","Réserver votre date":"احجز تاريخك",
