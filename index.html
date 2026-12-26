@@ -3,102 +3,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MT EVENTS</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>MT EVENTS | Buffet & Événements</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Poppins,sans-serif;background:#0d0d0d;color:#fff}
-.hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url('test1.jpg') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-.hero p.top{letter-spacing:5px;color:#d4af37;font-size:13px;text-transform:uppercase}
-.hero h1{font-family:'Playfair Display',serif;font-size:64px;line-height:1.05;margin:16px 0;color:#fff}
-.hero h1 span{color:#d4af37;font-style:italic}
-.hero p.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:#f1e3b3;max-width:520px}
-.btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600}
-.wa{background:#25D366;color:#fff}
-.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
-.gold{background:#d4af37;color:#111}
-section{padding:60px 20px;max-width:1000px;margin:auto;text-align:center}
-h2{font-family:'Playfair Display',serif;font-size:40px;color:#d4af37;margin-bottom:14px}
-.lead{color:#ddd;font-weight:300;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:30px}
-.card{border:1px solid #d4af3755;border-radius:18px;padding:26px;background:#161616}
-.card h3{font-family:'Playfair Display',serif;color:#f1e3b3;margin-bottom:8px}
-.card p{color:#ccc;font-size:14px;line-height:1.7}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:28px}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:#0d0d0d;color:#fff;overflow-x:hidden}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.82));z-index:1}
+.hero>*{position:relative;z-index:2}
+.top{letter-spacing:5px;color:#d4af37;font-size:12px;text-transform:uppercase}
+h1{font-family:'Playfair Display',serif;font-size:66px;line-height:1.05;margin:16px 0}
+h1 span{color:#d4af37;font-style:italic}
+.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:23px;color:#f1e3b3;max-width:560px;line-height:1.5}
+.btn{display:inline-block;margin-top:30px;padding:15px 34px;border-radius:999px;background:#d4af37;color:#111;text-decoration:none;font-weight:700}
+section{padding:64px 20px;max-width:1050px;margin:auto;text-align:center}
+h2{font-family:'Playfair Display',serif;font-size:42px;color:#d4af37;margin-bottom:14px}
+.lead{color:#ddd;font-weight:300;line-height:1.9;max-width:700px;margin:auto}
+.reveal{opacity:0;transform:translateY(28px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
+.card{border:1px solid #d4af3755;border-radius:20px;overflow:hidden;background:#161616;text-align:left}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card div{padding:20px}
+.card h3{font-family:'Playfair Display',serif;color:#f1e3b3;font-size:24px;margin-bottom:8px}
+.card p,.card li{color:#ccc;font-size:14px;line-height:1.8;font-weight:300}
+.card ul{padding-left:18px}
+.price{font-family:'Playfair Display',serif;font-size:30px;color:#d4af37!important}
+.filters{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.filters button{padding:10px 20px;border-radius:999px;border:1px solid #d4af37;background:transparent;color:#fff}
+.filters button.active{background:#d4af37;color:#111;font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:24px}
 .gallery img,.gallery video{width:100%;height:220px;object-fit:cover;border-radius:14px;background:#222}
-form{max-width:520px;margin:28px auto 0;display:grid;gap:12px}
+form,.box{max-width:540px;margin:28px auto 0;display:grid;gap:12px;text-align:left}
 input,select,textarea{padding:15px;border-radius:12px;border:1px solid #444;background:#161616;color:#fff;font-family:Poppins,sans-serif;width:100%}
-button{padding:16px;border:0;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:16px}
-footer{padding:34px 20px;text-align:center;color:#aaa;border-top:1px solid #222}
+label{font-size:14px;color:#f1e3b3}
+.send{padding:16px;border:0;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:16px;width:100%}
+#total{font-family:'Playfair Display',serif;font-size:30px;color:#d4af37;text-align:center}
+details{max-width:700px;margin:12px auto;background:#161616;border:1px solid #333;border-radius:14px;padding:18px;text-align:left}
+summary{color:#f1e3b3;font-weight:600;cursor:pointer}
+details p{color:#ccc;margin-top:10px;line-height:1.8;font-weight:300}
+.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.contact a{padding:15px 28px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+.wa{background:#25D366}.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.float{position:fixed;right:18px;bottom:18px;z-index:99;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 8px 24px #0009}
+footer{padding:36px 20px 90px;text-align:center;color:#aaa;border-top:1px solid #222;line-height:2}
 footer a{color:#d4af37;text-decoration:none}
 </style>
 </head>
 <body>
+
 <header class="hero">
-<p class="top">Organisation d'événements</p>
+<video autoplay muted loop playsinline poster="test1.jpg"><source src="test5.MP4"><source src="test13.mov"></video>
+<p class="top">Buffet · Élégance · Saveurs</p>
 <h1>MT <span>EVENTS</span></h1>
-<p class="sub">Nous créons des moments inoubliables, avec élégance et passion.</p>
-<div class="btns">
-<a class="btn wa" href="https://wa.me/212605127607" target="_blank">WhatsApp</a>
-<a class="btn ig" href="https://www.instagram.com/mtevent_24" target="_blank">Instagram</a>
-<a class="btn gold" href="#reservation">Réserver</a>
-</div>
+<p class="sub">Des buffets magnifiques pour vos plus beaux moments, préparés avec passion et raffinement.</p>
+<a class="btn" href="#reservation">Réserver votre date</a>
 </header>
 
-<section>
-<h2>Nos Services</h2>
-<p class="lead">Mariages, anniversaires et événements privés, une organisation complète pour une journée parfaite.</p>
+<section class="reveal">
+<h2>À Propos</h2>
+<p class="lead">MT EVENTS crée des buffets élégants et gourmands pour vos fiançailles, anniversaires, cérémonies et événements professionnels. Chaque détail compte: la présentation, les saveurs et l'accueil de vos invités.</p>
 <div class="cards">
-<div class="card"><h3>Mariages</h3><p>Décoration, ambiance et organisation de votre plus beau jour.</p></div>
-<div class="card"><h3>Anniversaires</h3><p>Des fêtes élégantes et joyeuses pour tous les âges.</p></div>
-<div class="card"><h3>Événements Privés</h3><p>Soirées, réceptions et célébrations sur mesure.</p></div>
+<div class="card"><div><h3>+100</h3><p>Événements réalisés</p></div></div>
+<div class="card"><div><h3>+100</h3><p>Clients satisfaits</p></div></div>
+<div class="card"><div><h3>9</h3><p>Types d'événements</p></div></div>
+<div class="card"><div><h3>100%</h3><p>Passion et qualité</p></div></div>
 </div>
 </section>
 
-<section>
+<section class="reveal">
+<h2>Nos Buffets</h2>
+<p class="lead">Un buffet sur mesure pour chaque occasion, sucré, salé, jus frais et présentation raffinée.</p>
+<div class="cards" id="services"></div>
+</section>
+
+<section class="reveal">
+<h2>Nos Packs</h2>
+<div class="cards">
+<div class="card"><div><h3>Bronze</h3><p class="price">Sur devis</p><ul><li>Buffet sucré et salé</li><li>Jus frais</li><li>Présentation élégante</li></ul></div></div>
+<div class="card"><div><h3>Silver</h3><p class="price">Sur devis</p><ul><li>Buffet complet</li><li>Jus et boissons</li><li>Décoration de table</li><li>Service inclus</li></ul></div></div>
+<div class="card"><div><h3>Gold</h3><p class="price">Sur devis</p><ul><li>Buffet premium</li><li>Décoration complète</li><li>Service professionnel</li><li>Détails personnalisés</li></ul></div></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Estimez votre Buffet</h2>
+<p class="lead">Choisissez votre pack et le nombre d'invités pour une estimation rapide.</p>
+<div class="box">
+<label>Pack</label>
+<select id="pack"><option value="60">Bronze</option><option value="90">Silver</option><option value="130">Gold</option></select>
+<label>Nombre d'invités</label>
+<input id="guests" type="number" value="50" min="10">
+<p id="total"></p>
+<button class="send" onclick="sendEstimate()">Demander ce devis sur WhatsApp</button>
+</div>
+</section>
+
+<section class="reveal">
 <h2>Galerie</h2>
-<p class="lead">Découvrez quelques moments de nos événements.</p>
+<div class="filters">
+<button class="active" onclick="filterGallery('all',this)">Tout</button>
+<button onclick="filterGallery('buffet',this)">Buffets</button>
+<button onclick="filterGallery('event',this)">Événements</button>
+<button onclick="filterGallery('video',this)">Vidéos</button>
+</div>
 <div class="gallery" id="gallery"></div>
 </section>
 
-<section id="reservation">
+<section class="reveal">
+<h2>Comment ça marche ?</h2>
+<div class="cards">
+<div class="card"><div><h3>1. Contact</h3><p>Écrivez-nous sur WhatsApp ou Instagram.</p></div></div>
+<div class="card"><div><h3>2. Devis</h3><p>Nous préparons une proposition selon vos invités et votre budget.</p></div></div>
+<div class="card"><div><h3>3. Jour J</h3><p>Nous installons tout, vous profitez de vos invités.</p></div></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Avis Clients</h2>
+<div class="cards">
+<div class="card"><div><h3>★★★★★</h3><p>Buffet magnifique, tout était délicieux et très bien présenté.</p></div></div>
+<div class="card"><div><h3>★★★★★</h3><p>Professionnelle, ponctuelle et très créative.</p></div></div>
+<div class="card"><div><h3>★★★★★</h3><p>Nos invités ont adoré, merci MT EVENTS.</p></div></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Questions Fréquentes</h2>
+<details><summary>Combien de temps avant réserver ?</summary><p>Le plus tôt possible pour garantir votre date, surtout en week-end.</p></details>
+<details><summary>Le buffet est-il personnalisable ?</summary><p>Oui, selon le thème, les couleurs et vos goûts.</p></details>
+<details><summary>Vous déplacez-vous ?</summary><p>Oui, contactez-nous avec votre ville pour confirmer.</p></details>
+</section>
+
+<section class="reveal">
+<h2>Zones & Horaires</h2>
+<p class="lead">Nous nous déplaçons pour vos événements, contactez-nous pour votre ville.<br>Réponse tous les jours de 9h à 22h.</p>
+</section>
+
+<section id="reservation" class="reveal">
 <h2>Réservation</h2>
 <p class="lead">Remplissez le formulaire, votre demande arrivera directement sur notre WhatsApp.</p>
 <form id="form">
 <input id="name" placeholder="Votre nom" required>
 <input id="date" type="date" required>
-<select id="type">
-<option>Mariage</option><option>Anniversaire</option><option>Événement privé</option><option>Autre</option>
-</select>
+<select id="type"><option>Fiançailles</option><option>Proposal</option><option>Cérémonie du Hanna</option><option>Baptême</option><option>Anniversaire</option><option>Pause Café</option><option>Conférence</option><option>Soutenance</option><option>Picnic</option></select>
+<input id="nb" type="number" placeholder="Nombre d'invités">
 <textarea id="msg" placeholder="Votre message"></textarea>
-<button type="submit">Envoyer sur WhatsApp</button>
+<button class="send" type="submit">Envoyer sur WhatsApp</button>
 </form>
+<div class="contact">
+<a class="wa" href="https://wa.me/212605127607" target="_blank">WhatsApp</a>
+<a class="ig" href="https://www.instagram.com/mtevent_24" target="_blank">Instagram</a>
+</div>
 </section>
 
 <footer>
 <p>MT EVENTS</p>
 <p><a href="https://www.instagram.com/mtevent_24" target="_blank">@mtevent_24</a> · <a href="https://wa.me/212605127607">0605127607</a></p>
 </footer>
+<a class="float" href="https://wa.me/212605127607" target="_blank">✆</a>
 
 <script>
+const services=['Fiançailles','Proposal','Cérémonie du Hanna','Baptême','Anniversaire','Pause Café','Conférence','Soutenance','Picnic'];
+const box=document.getElementById('services');
+services.forEach((s,i)=>{
+ box.innerHTML+='<div class="card"><img src="test'+(i+1)+'.jpg" onerror="this.src=\'test1.jpg\'"><div><h3>'+s+'</h3><p>Buffet sucré et salé, jus frais et présentation élégante adaptée à votre thème.</p></div></div>';
+});
 const g=document.getElementById('gallery');
 for(let i=1;i<=20;i++){
-  const img=new Image();
-  img.src='test'+i+'.jpg';
-  img.onload=()=>g.appendChild(img);
-  ['mp4','MP4','mov'].forEach(ext=>{
-    const v=document.createElement('video');
-    v.src='test'+i+'.'+ext;
-    v.controls=true;v.muted=true;v.playsInline=true;
-    v.onloadedmetadata=()=>g.appendChild(v);
-  });
+ const img=new Image();img.src='test'+i+'.jpg';img.dataset.cat=i%2?'buffet':'event';
+ img.onload=()=>g.appendChild(img);
+ ['mp4','MP4','mov'].forEach(ext=>{
+  const v=document.createElement('video');v.src='test'+i+'.'+ext;v.controls=true;v.muted=true;v.playsInline=true;v.dataset.cat='video';
+  v.onloadedmetadata=()=>g.appendChild(v);
+ });
 }
-document.getElementById('form').onsubmit=e=>{
-  e.preventDefault();
-  const text='Bonjour MT EVENTS, je suis '+name.value+'. Je veux réserver pour un '+type.value+' le '+date.value+'. '+msg.value;
-  window.open('https://wa.me/212605127607?text='+encodeURIComponent(text),'_blank');
+function filterGallery(cat,btn){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('#gallery > *').forEach(el=>el.style.display=(cat=='all'||el.dataset.cat==cat)?'block':'none');
+}
+function calc(){total.textContent='Estimation: '+(pack.value*guests.value)+' MAD';}
+pack.onchange=calc;guests.oninput=calc;calc();
+function sendEstimate(){
+ const t='Bonjour MT EVENTS, je veux un devis pack '+pack.options[pack.selectedIndex].text+' pour '+guests.value+' invités. '+total.textContent;
+ window.open('https://wa.me/212605127607?text='+encodeURIComponent(t),'_blank');
+}
+form.onsubmit=e=>{
+ e.preventDefault();
+ const t='Bonjour MT EVENTS, je suis '+name.value+'. Je veux un buffet '+type.value+' le '+date.value+' pour '+nb.value+' invités. '+msg.value;
+ window.open('https://wa.me/212605127607?text='+encodeURIComponent(t),'_blank');
 };
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}));
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
 </body>
 </html>
