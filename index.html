@@ -40,7 +40,7 @@ h2{font-family:'Playfair Display',serif;font-size:42px;color:var(--gold);margin-
 form,.box{max-width:560px;margin:28px auto 0;display:grid;gap:12px;text-align:left}
 input,select,textarea{padding:15px;border-radius:12px;border:1px solid #666;background:var(--card);color:var(--text);font-family:Poppins;width:100%}
 label{font-size:14px;color:var(--gold)}.send{padding:16px;border:0;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:16px;width:100%;cursor:pointer}
-#total,#countdown{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);text-align:center}
+#countdown{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);text-align:center}
 details{max-width:700px;margin:12px auto;background:var(--card);border:1px solid #555;border-radius:14px;padding:18px;text-align:left}
 summary{color:var(--gold);font-weight:600;cursor:pointer}details p{color:var(--muted);margin-top:10px;line-height:1.8;font-weight:300}
 .contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
@@ -77,7 +77,6 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 <audio id="music" loop src="music.mp3"></audio>
 <button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div id="lightbox" onclick="this.style.display='none'"><span>×</span><img id="lightImg"></div>
-
 <header class="hero">
 <video id="heroVideo" autoplay muted loop playsinline poster="test1.jpg"></video>
 <p id="welcome"></p>
@@ -86,10 +85,8 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 <p class="sub">Des buffets magnifiques pour vos plus beaux moments, préparés avec passion et raffinement.</p>
 <a class="btn" href="#reservation">Réserver votre date</a>
 </header>
-
 <section class="reveal"><div class="promo"><h2>Offre Spéciale</h2><p class="lead">Réservez cette semaine et recevez une touche décorative offerte pour votre buffet.</p><p id="countdown"></p></div></section>
 <section class="reveal"><h2>Buffet du Jour</h2><div class="cards" id="daily"></div></section>
-
 <section class="reveal"><h2>À Propos</h2><p class="lead">MT EVENTS crée des buffets élégants et gourmands pour vos fiançailles, anniversaires, cérémonies et événements professionnels.</p>
 <div class="cards">
 <div class="card"><div><p class="count" data-count="100">0</p><p>Événements réalisés</p></div></div>
@@ -97,57 +94,45 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 <div class="card"><div><p class="count" data-count="9">0</p><p>Types d'événements</p></div></div>
 <div class="card"><div><p class="count" data-count="100">0</p><p>Passion et qualité</p></div></div>
 </div></section>
-
 <section id="buffets" class="reveal"><h2>Nos Buffets</h2><div class="cards" id="services"></div></section>
-
 <section id="menu" class="reveal"><h2>Le Menu</h2><div class="cards">
 <div class="card"><div><h3>Sucré</h3><ul><li>Mini pâtisseries</li><li>Cupcakes et verrines</li><li>Fruits frais</li><li>Gâteau personnalisé</li></ul></div></div>
 <div class="card"><div><h3>Salé</h3><ul><li>Mini sandwichs</li><li>Quiches et feuilletés</li><li>Brochettes</li><li>Plateaux variés</li></ul></div></div>
 <div class="card"><div><h3>Boissons</h3><ul><li>Jus frais</li><li>Café et thé</li><li>Eau minérale</li><li>Boissons gazeuses</li></ul></div></div>
 </div></section>
-
 <section class="reveal"><h2>Nos Thèmes</h2><div class="cards">
 <div class="card"><div><h3>Blanc & Or</h3><p>Élégant et lumineux, parfait pour les fiançailles.</p></div></div>
 <div class="card"><div><h3>Rose Poudré</h3><p>Doux et romantique pour anniversaires et baptêmes.</p></div></div>
 <div class="card"><div><h3>Traditionnel</h3><p>Couleurs chaudes pour la cérémonie du Hanna.</p></div></div>
 </div></section>
-
 <section class="reveal"><h2>Avant / Après</h2><p class="lead">Glissez pour voir la transformation.</p>
 <div class="compare"><span class="tag" style="left:16px">Avant</span><span class="tag" style="right:16px">Après</span>
 <img src="test6.jpg" onerror="this.src='test1.jpg'"><img class="after" id="afterImg" src="test1.jpg">
 <input type="range" min="0" max="100" value="50" oninput="afterImg.style.clipPath='inset(0 0 0 '+this.value+'%)'"></div></section>
-
 <section id="packs" class="reveal"><h2>Nos Packs</h2><div class="cards">
 <div class="card"><div><h3>Bronze</h3><p class="price">Sur devis</p><ul><li>Buffet sucré et salé</li><li>Jus frais</li><li>Présentation élégante</li></ul></div></div>
 <div class="card"><div><h3>Silver</h3><p class="price">Sur devis</p><ul><li>Buffet complet</li><li>Décoration de table</li><li>Service inclus</li></ul></div></div>
 <div class="card"><div><h3>Gold</h3><p class="price">Sur devis</p><ul><li>Buffet premium</li><li>Décoration complète</li><li>Détails personnalisés</li></ul></div></div>
 </div></section>
-
 <section class="reveal"><h2>Quel Pack pour Vous ?</h2><div class="box">
 <label>Combien d'invités ?</label><select id="q1"><option value="1">1 à 50</option><option value="2">50 à 100</option><option value="3">Plus de 100</option></select>
 <label>Quel style ?</label><select id="q2"><option value="1">Simple et beau</option><option value="2">Élégant</option><option value="3">Très luxueux</option></select>
 <label>Décoration ?</label><select id="q3"><option value="1">Petite touche</option><option value="2">Table décorée</option><option value="3">Décoration complète</option></select>
 <button class="btn" onclick="quiz()">Voir mon pack</button><p id="quizResult" class="lead" style="text-align:center"></p></div></section>
-
-<section class="reveal"><h2>Estimez votre Buffet</h2><div class="box">
-<label>Pack</label><select id="pack"><option value="60">Bronze</option><option value="90">Silver</option><option value="130">Gold</option></select>
-<label>Nombre d'invités</label><input id="guests" type="number" value="1" min="1"><p id="total"></p>
+<section class="reveal"><h2>Demandez votre Devis</h2><div class="box">
+<label>Pack</label><select id="pack"><option>Bronze</option><option>Silver</option><option>Gold</option></select>
+<label>Nombre d'invités</label><input id="guests" type="number" value="1" min="1">
 <button class="send" onclick="sendEstimate()">Demander ce devis sur WhatsApp</button></div></section>
-
 <section class="reveal"><h2>Composez votre Buffet</h2><p class="lead">Cochez ce que vous aimez, nous recevrons votre choix sur WhatsApp.</p>
 <div class="box"><div class="checks" id="choices"></div><button class="send" onclick="sendChoices()">Envoyer mon choix</button></div></section>
-
 <section class="reveal"><h2>Disponibilité</h2><p class="lead">Choisissez une date pour vérifier rapidement.</p>
 <div class="box"><input id="checkDate" type="date"><button class="btn" onclick="checkAvail()">Vérifier</button><p id="avail" class="lead"></p></div></section>
-
 <section id="galerie" class="reveal"><h2>Galerie</h2>
 <div class="filters"><button class="active" onclick="filterGallery('all',this)">Tout</button><button onclick="filterGallery('buffet',this)">Buffets</button><button onclick="filterGallery('event',this)">Événements</button><button onclick="filterGallery('video',this)">Vidéos</button></div>
 <div class="gallery" id="gallery"></div></section>
-
 <section class="reveal"><h2>Sur Instagram</h2><p class="lead">Suivez nos dernières créations sur @mtevent_24</p>
 <div class="gallery" id="insta"></div>
 <div class="contact"><a class="ig" href="https://www.instagram.com/mtevent_24" target="_blank">Voir Instagram</a></div></section>
-
 <section class="reveal"><h2>Personnalisation</h2><p class="lead">Prénoms des fiancés, couleurs de votre thème, message spécial sur le buffet: chaque détail peut porter votre touche.</p>
 <h2 style="margin-top:44px">Couleurs du Site</h2>
 <div class="colors">
@@ -157,19 +142,16 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 <button style="background:#7aa7e8" onclick="setColor('#7aa7e8')"></button>
 </div>
 <div class="contact"><button class="share" onclick="document.body.classList.toggle('light')">Mode Jour / Nuit</button></div></section>
-
 <section class="reveal"><h2>Conseils</h2><div class="cards">
 <div class="card"><div><h3>Réservez tôt</h3><p>Les week-ends se remplissent vite, bloquez votre date dès que possible.</p></div></div>
 <div class="card"><div><h3>Comptez vos invités</h3><p>Un nombre précis aide à préparer les bonnes quantités.</p></div></div>
 <div class="card"><div><h3>Choisissez un thème</h3><p>Deux couleurs principales suffisent pour un buffet harmonieux.</p></div></div>
 </div></section>
-
 <section class="reveal"><h2>Comment ça marche ?</h2><div class="cards">
 <div class="card"><div><h3>1. Contact</h3><p>Écrivez-nous sur WhatsApp ou Instagram.</p></div></div>
 <div class="card"><div><h3>2. Devis</h3><p>Proposition selon vos invités et votre budget.</p></div></div>
 <div class="card"><div><h3>3. Jour J</h3><p>Nous installons tout, vous profitez de vos invités.</p></div></div>
 </div></section>
-
 <section id="avis" class="reveal"><h2>Avis Clients</h2><div class="cards" id="reviews">
 <div class="card"><div><h3>★★★★★</h3><p>Buffet magnifique, tout était délicieux.</p></div></div>
 <div class="card"><div><h3>★★★★★</h3><p>Professionnelle, ponctuelle et créative.</p></div></div>
@@ -178,31 +160,25 @@ iframe.map{width:100%;height:340px;border:0;border-radius:20px;margin-top:28px}
 <div class="box"><p class="stars" id="stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></p>
 <input id="revName" placeholder="Votre nom"><textarea id="revText" placeholder="Votre avis"></textarea>
 <button class="send" onclick="sendReview()">Publier mon avis</button></div></section>
-
 <section class="reveal"><h2>Questions Fréquentes</h2>
 <details><summary>Combien de temps avant réserver ?</summary><p>Le plus tôt possible pour garantir votre date.</p></details>
 <details><summary>Le buffet est-il personnalisable ?</summary><p>Oui, thème, couleurs et prénoms.</p></details>
 <details><summary>Vous déplacez-vous ?</summary><p>Oui, contactez-nous avec votre ville.</p></details></section>
-
 <section class="reveal"><h2>Zones & Horaires</h2><p class="lead">Nous nous déplaçons pour vos événements.<br>Réponse tous les jours de 9h à 22h.</p>
 <iframe class="map" src="https://www.google.com/maps?q=Maroc&output=embed"></iframe></section>
-
 <section class="reveal"><h2>Partager le Site</h2>
 <div class="contact">
 <a class="wa" target="_blank" href="https://wa.me/?text=Découvrez%20MT%20EVENTS%20https://abdelhadi-mts.github.io/mtevent/">Partager sur WhatsApp</a>
 <button class="share" onclick="copyLink()">Copier le lien</button>
 </div><p id="copied" class="lead"></p></section>
-
 <section id="reservation" class="reveal"><h2>Réservation</h2>
 <form id="form"><input id="name" placeholder="Votre nom" required><input id="date" type="date" required>
 <select id="type"><option>Fiançailles</option><option>Proposal</option><option>Cérémonie du Hanna</option><option>Baptême</option><option>Anniversaire</option><option>Pause Café</option><option>Conférence</option><option>Soutenance</option><option>Picnic</option></select>
 <input id="nb" type="number" min="1" placeholder="Nombre d'invités"><textarea id="msg" placeholder="Votre message"></textarea>
 <button class="send" type="submit">Envoyer sur WhatsApp</button></form>
 <div class="contact"><a class="wa" href="https://wa.me/212605127607" target="_blank">WhatsApp</a><a class="ig" href="https://www.instagram.com/mtevent_24" target="_blank">Instagram</a></div></section>
-
 <footer><p>MT EVENTS</p><p><a href="https://www.instagram.com/mtevent_24" target="_blank">@mtevent_24</a> · <a href="https://wa.me/212605127607">0605127607</a></p></footer>
 <a class="float" href="https://wa.me/212605127607" target="_blank">✆</a>
-
 <script>
 const services=['Fiançailles','Proposal','Cérémonie du Hanna','Baptême','Anniversaire','Pause Café','Conférence','Soutenance','Picnic'];
 services.forEach(s=>{document.getElementById('services').innerHTML+='<div class="card"><div><h3>'+s+'</h3><p>Buffet sucré et salé, jus frais et présentation élégante adaptée à votre thème.</p></div></div>';});
@@ -218,8 +194,7 @@ for(let i=1;i<=20;i++){
 }
 document.addEventListener('click',e=>{if(e.target.tagName=='IMG'&&!e.target.closest('.compare')){lightImg.src=e.target.src;lightbox.style.display='flex';}});
 function filterGallery(cat,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#gallery > *').forEach(el=>el.style.display=(cat=='all'||el.dataset.cat==cat)?'block':'none');}
-function calc(){let n=Math.max(1,+guests.value||1);total.textContent='Estimation: '+(pack.value*n)+' MAD';}pack.onchange=calc;guests.oninput=calc;calc();
-function sendEstimate(){window.open('https://wa.me/212605127607?text='+encodeURIComponent('Bonjour MT EVENTS, devis pack '+pack.options[pack.selectedIndex].text+' pour '+guests.value+' invités. '+total.textContent),'_blank');}
+function sendEstimate(){window.open('https://wa.me/212605127607?text='+encodeURIComponent('Bonjour MT EVENTS, devis pack '+pack.value+' pour '+guests.value+' invités.'),'_blank');}
 function sendChoices(){const c=[...document.querySelectorAll('#choices input:checked')].map(x=>x.value).join(', ');window.open('https://wa.me/212605127607?text='+encodeURIComponent('Bonjour MT EVENTS, je choisis: '+c),'_blank');}
 function checkAvail(){avail.textContent=checkDate.value?'Date à confirmer avec nous sur WhatsApp: '+checkDate.value:'Choisissez une date.';}
 function quiz(){let s=+q1.value+ +q2.value+ +q3.value;quizResult.textContent='Votre pack idéal: '+(s<=4?'Bronze':s<=7?'Silver':'Gold');}
@@ -253,7 +228,7 @@ const dict={"Buffets":"بوفيهات","Menu":"القائمة","Packs":"العر
 "Avant / Après":"قبل / بعد","Glissez pour voir la transformation.":"حرّك لترى التغيير.","Avant":"قبل","Après":"بعد",
 "Nos Packs":"عروضنا","Sur devis":"حسب الطلب","Buffet sucré et salé":"بوفيه حلو ومالح","Présentation élégante":"تقديم أنيق","Buffet complet":"بوفيه كامل","Décoration de table":"ديكور الطاولة","Service inclus":"الخدمة مشمولة","Buffet premium":"بوفيه فاخر","Décoration complète":"ديكور كامل","Détails personnalisés":"تفاصيل مخصصة",
 "Quel Pack pour Vous ?":"ما العرض المناسب لك؟","Combien d'invités ?":"كم عدد الضيوف؟","Quel style ?":"ما الأسلوب؟","Décoration ?":"الديكور؟","Voir mon pack":"شاهد عرضي",
-"Estimez votre Buffet":"قدّر ثمن بوفيهك","Pack":"العرض","Nombre d'invités":"عدد الضيوف","Demander ce devis sur WhatsApp":"اطلب الثمن على واتساب",
+"Demandez votre Devis":"اطلب الثمن","Pack":"العرض","Nombre d'invités":"عدد الضيوف","Demander ce devis sur WhatsApp":"اطلب الثمن على واتساب",
 "Composez votre Buffet":"كوّن بوفيهك","Cochez ce que vous aimez, nous recevrons votre choix sur WhatsApp.":"اختر ما يعجبك وسيصلنا على واتساب.","Envoyer mon choix":"أرسل اختياري",
 "Disponibilité":"التوفر","Choisissez une date pour vérifier rapidement.":"اختر تاريخاً للتحقق.","Vérifier":"تحقق",
 "Tout":"الكل","Événements":"مناسبات","Vidéos":"فيديوهات","Sur Instagram":"على إنستغرام","Suivez nos dernières créations sur @mtevent_24":"تابع آخر إبداعاتنا","Voir Instagram":"شاهد إنستغرام",
