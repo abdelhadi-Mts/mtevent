@@ -216,7 +216,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 e.target.querySelectorAll('.count').forEach(c=>{let target=+c.dataset.count,n=0;let t=setInterval(()=>{n+=Math.ceil(target/40);if(n>=target){n=target;clearInterval(t);}c.textContent='+'+n;},40);});
 }}));
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-(function(){const v=document.getElementById('heroVideo');let list=[];for(let i=20;i>=1;i--)list.push('test'+i+'.mov','test'+i+'.mp4','test'+i+'.MP4');let k=0;function next(){if(k>=list.length)return;v.src=list[k++];v.load();v.play().catch(()=>{});}v.onerror=next;next();})();
+(function(){const v=document.getElementById('heroVideo');let list=['test13.mov','test13.mp4','test13.MP4'];let k=0;function next(){if(k>=list.length)return;v.src=list[k++];v.load();v.play().catch(()=>{});}v.onerror=next;next();})();
 let ar=false;
 const dict={"Buffets":"بوفيهات","Menu":"القائمة","Packs":"العروض","Galerie":"المعرض","Avis":"الآراء","Réservation":"الحجز",
 "Buffet · Élégance · Saveurs":"بوفيه · أناقة · نكهات","Des buffets magnifiques pour vos plus beaux moments, préparés avec passion et raffinement.":"بوفيهات رائعة لأجمل لحظاتكم، محضرة بشغف وأناقة.","Réserver votre date":"احجز تاريخك",
